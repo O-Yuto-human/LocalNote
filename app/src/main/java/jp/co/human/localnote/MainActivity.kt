@@ -25,7 +25,7 @@ class MainActivity : ComponentActivity() {
         enableEdgeToEdge()
         setContent{
             LocalNoteTheme {
-                Counter()
+                App()
             }
 
             /*LocalNoteTheme {
