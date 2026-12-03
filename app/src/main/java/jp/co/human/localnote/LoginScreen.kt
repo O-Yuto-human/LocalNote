@@ -11,9 +11,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.material3.TextButton
 
 @Composable
-fun LoginScreen(onLogin: () -> Unit) {
+fun LoginScreen(
+    onLogin: () -> Unit,
+    onRegister: () -> Unit
+) {
     val loginId = rememberSaveable { mutableStateOf("") }
     val password = rememberSaveable { mutableStateOf("")}
     val message = rememberSaveable { mutableStateOf("")}
@@ -64,6 +68,10 @@ fun LoginScreen(onLogin: () -> Unit) {
             Text("クリア")
         }
         Text(message.value)
+
+        TextButton(onClick = onRegister) {
+            Text("新規ユーザー登録")
+        }
     }
 
 }
