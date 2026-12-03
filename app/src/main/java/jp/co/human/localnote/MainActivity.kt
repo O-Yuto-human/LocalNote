@@ -16,6 +16,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import jp.co.human.localnote.ui.theme.LocalNoteTheme
+import jp.co.human.localnote.ui.theme.RegisterScreen
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 
@@ -88,9 +89,17 @@ fun App(){
     ){
         composable("login"){
             LoginScreen(
-                onLogin = {nav.navigate("home")}
+                onLogin = {nav.navigate("home")},
+                onRegister = { nav.navigate("register")}
             )
         }
+
+        composable("register"){
+            RegisterScreen(
+                onDone = { nav.popBackStack()}
+            )
+        }
+
         composable("home") {
             HomeScreen(
                 onLogout = { nav.popBackStack()} // ログアウトしたらログイン画面に戻る

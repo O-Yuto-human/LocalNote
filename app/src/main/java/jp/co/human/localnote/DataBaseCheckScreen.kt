@@ -15,6 +15,9 @@ data class User(
 interface UserDao{
     @Query("SELECT COUNT(*) FROM users")
     suspend fun count(): Int
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun insert (user: User): Long
 }
 
 @Database(entities = [User::class], version = 1,
