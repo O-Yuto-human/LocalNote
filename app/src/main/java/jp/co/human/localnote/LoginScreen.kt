@@ -12,15 +12,24 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
+import kotlinx.coroutines.launch
 
 @Composable
 fun LoginScreen(
-    onLogin: () -> Unit,
+    onLogin: (String) -> Unit,
     onRegister: () -> Unit
 ) {
     val loginId = rememberSaveable { mutableStateOf("") }
     val password = rememberSaveable { mutableStateOf("")}
     val message = rememberSaveable { mutableStateOf("")}
+    val context = LocalContext.current
+    val dao = remember { DbProvider.get(context).userDao() }
+    val scope = rememberCoroutineScope()
+    val busy = remember { mutableStateOf(false) }
+    // mutableStateOf…値が変わったら画面も更新するというstate作成
 
     Column(
         modifier = Modifier.fillMaxSize()
@@ -48,7 +57,7 @@ fun LoginScreen(
             Text("入力を確認")
         }*/
 
-        Button(onClick =  {
+        /*Button(onClick =  {
             message.value = loginError(
                 loginId.value.trim(),password.value
             ) // MainActivityの関数を呼び、結果を出力
@@ -56,7 +65,30 @@ fun LoginScreen(
             if(message.value.isEmpty()){
                 password.value = ""
                 onLogin()
+            }*/
+        Button(enabled = !busy.value, onClick = {
+            if(loginId.value.isBlank() || password.value.isBlank()){
+                message.value = "IDとパスワードを入力してください"
+                return@Button
+        }
+        busy.value = true
+        scope.launch {
+            try{
+                val user = dao.findById(loginId.value.trim())
+                if(user != null && user.password == password.value){
+                    password.value = ""
+                    message.value = ""
+                    onLogin(user.loginId) // 成功すればログイン中のIDを渡す
+                } else {
+                    message.value = "IDまたはパスワードが違います"
+                }
+            // 終了処理
+            } catch (e: androidx.sqlite.SQLiteException){
+                message.value = "DBの読み込みに失敗しました"
+            } finally {
+                busy.value = false
             }
+        }
         }) {
             Text("ログイン")
         }
