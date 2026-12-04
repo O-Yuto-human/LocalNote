@@ -26,8 +26,9 @@ interface UserDao{
     suspend fun updateName(id: String, name: String): Int
 }
 
-@Database(entities = [User::class],
-    version = 1, exportSchema = false)
+@Database(entities = [User::class, Memo::class],
+    version = 2, exportSchema = false)
 abstract class AppDatabase : RoomDatabase(){
     abstract fun userDao(): UserDao // abstract 中身を書かない
+    abstract fun memoDao(): MemoDao
 }

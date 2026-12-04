@@ -29,7 +29,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         // 以下printfのようなもの
-        // Log.d("yuto","message,%d".format(3))
+        // Log.d("yuto","message.%d".format(3))
         setContent{
             LocalNoteTheme {
                 App()
@@ -125,26 +125,43 @@ fun App(){
 
                 }
             },
-                onProfile = { nav.navigate("profile") })
+                onProfile = {
+                    nav.navigate("profile")
+                },
+                onNewMemo = {
+                    nav.navigate("memo/new")
+                }
+            )
+
         }
 
         composable("profile") {
             ProfileScreen(userId.value,
                 onBack = { nav.popBackStack() })
         }
+        
+        composable("memo/new") {
+            MemoCreateScreen(userId.value,
+                onDone = { nav.popBackStack() })
+        }
     }
 }
 
 @Composable
-fun HomeScreen(onLogout: () -> Unit,onProfile: () -> Unit){
+fun HomeScreen(onLogout: () -> Unit,
+               onProfile: () -> Unit,
+               onNewMemo: () -> Unit){
     ScreenFrame {
         Text("ホーム")
 
-        Button(onClick = onLogout){
+        Button(onClick = onLogout) {
             Text("ログアウト")
         }
         Button(onClick = onProfile) {
             Text("プロフィール")
+        }
+        Button(onClick = onNewMemo) {
+            Text("メモを登録")
         }
     }
 }
