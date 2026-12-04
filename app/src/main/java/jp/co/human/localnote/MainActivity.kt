@@ -1,6 +1,7 @@
 package jp.co.human.localnote
 
 import android.os.Bundle
+import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -11,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
@@ -24,6 +26,8 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        // 以下printfのようなもの
+        // Log.d("yuto","message,%d".format(3))
         setContent{
             LocalNoteTheme {
                 App()
@@ -82,6 +86,7 @@ fun loginError(id: String, password: String): String{
 @Composable
 fun App(){
     val nav = rememberNavController()
+    val userId = rememberSaveable() { mutableStateOf("")}
 
     NavHost(
         navController = nav,
@@ -89,8 +94,16 @@ fun App(){
     ){
         composable("login"){
             LoginScreen(
-                onLogin = {nav.navigate("home")},
-                onRegister = { nav.navigate("register")}
+                /*onLogin = {nav.navigate("home")},
+                onRegister = { nav.navigate("register")}*/
+                onLogin = { id ->
+                    userId.value = id
+                    nav.navigate("home") {
+                        // 画面遷移の履歴からログイン画面を削除する
+                        popUpTo("login") { inclusive = true }
+                    }
+                },
+                onRegister = { nav.navigate("register") }
             )
         }
 
@@ -101,9 +114,14 @@ fun App(){
         }
 
         composable("home") {
-            HomeScreen(
-                onLogout = { nav.popBackStack()} // ログアウトしたらログイン画面に戻る
-            )
+            HomeScreen(onLogout = {
+                // ログアウトしたらログイン画面に戻る
+                // nav.popBackStack()
+                userId.value = ""
+                nav.navigate("login") {
+                    popUpTo("home") { inclusive = true }
+                }
+            })
         }
     }
 }

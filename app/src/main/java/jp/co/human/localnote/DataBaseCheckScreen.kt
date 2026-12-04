@@ -18,10 +18,13 @@ interface UserDao{
 
     @Insert(onConflict = OnConflictStrategy.IGNORE)
     suspend fun insert (user: User): Long
+
+    @Query("SELECT * FROM users WHERE loginId = :id LIMIT 1") // 一件だけ返す
+    suspend fun findById(id: String): User?
 }
 
-@Database(entities = [User::class], version = 1,
-    exportSchema = false)
+@Database(entities = [User::class],
+    version = 1, exportSchema = false)
 abstract class AppDatabase : RoomDatabase(){
     abstract fun userDao(): UserDao // abstract 中身を書かない
 }
