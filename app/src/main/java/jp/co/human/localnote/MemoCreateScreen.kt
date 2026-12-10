@@ -42,11 +42,14 @@ fun MemoCreateScreen(userId: String, onDone: () -> Unit) {
             saving.value = true
             scope.launch {
                 try {
+                    val now = System.currentTimeMillis()
                     dao.insert(
                         Memo(
                             userId = userId,
                             title = title.value.trim(),
-                            body = body.value
+                            body = body.value,
+                            createdAt = now,
+                            updatedAt = now
                         )
                     )
                     onDone()
