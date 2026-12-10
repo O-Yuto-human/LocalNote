@@ -15,7 +15,7 @@ object DbProvider{
                 context.applicationContext, "local-note.db"
             ).setDriver(BundledSQLiteDriver())
                 // Migrationを適用
-                .addMigrations(MIGRATION_1_2)
+                .addMigrations(MIGRATION_1_2,MiGRATION_2_3)
                 .build().also { instance = it}
         }
     }
