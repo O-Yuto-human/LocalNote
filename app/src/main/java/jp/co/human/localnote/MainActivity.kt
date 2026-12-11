@@ -21,6 +21,7 @@ import androidx.navigation.compose.rememberNavController
 import jp.co.human.localnote.ui.theme.LocalNoteTheme
 import jp.co.human.localnote.ui.theme.RegisterScreen
 import androidx.compose.ui.platform.LocalContext
+import jp.co.human.localnote.ui.theme.MemoDetailScreen
 import jp.co.human.localnote.ui.theme.ProfileScreen
 import kotlinx.coroutines.launch
 
@@ -146,6 +147,22 @@ fun App(){
         composable("memo/new") {
             MemoCreateScreen(userId.value,
                 onDone = { nav.popBackStack() })
+        }
+
+        composable("memos") {
+            MemoListScreen(
+                userId.value,
+                onOpen = { id -> nav.navigate("memo/$id") },
+                onBack = { nav.popBackStack() })
+        }
+
+        composable("memo/{id}") { entry ->
+            val id = entry.arguments?.getString("id")?.toLongOrNull()
+            if (id != null) {
+                MemoDetailScreen(
+                    id, userId.value,
+                    onBack = { nav.popBackStack() })
+            }
         }
     }
 }
