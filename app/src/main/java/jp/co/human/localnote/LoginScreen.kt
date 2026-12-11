@@ -31,9 +31,7 @@ fun LoginScreen(
     val busy = remember { mutableStateOf(false) }
     // mutableStateOf…値が変わったら画面も更新するというstate作成
 
-    Column(
-        modifier = Modifier.fillMaxSize()
-    ) {
+    ScreenFrame {
         Text("ログイン")
         TextField(
             value = loginId.value,

@@ -130,6 +130,9 @@ fun App(){
                 },
                 onNewMemo = {
                     nav.navigate("memo/new")
+                },
+                onMemos = {
+                    nav.navigate("memos")
                 }
             )
 
@@ -150,7 +153,8 @@ fun App(){
 @Composable
 fun HomeScreen(onLogout: () -> Unit,
                onProfile: () -> Unit,
-               onNewMemo: () -> Unit){
+               onNewMemo: () -> Unit,
+               onMemos: () -> Unit){
     ScreenFrame {
         Text("ホーム")
 
@@ -162,6 +166,9 @@ fun HomeScreen(onLogout: () -> Unit,
         }
         Button(onClick = onNewMemo) {
             Text("メモを登録")
+        }
+        Button(onClick = onMemos) {
+            Text("メモ一覧")
         }
     }
 }
