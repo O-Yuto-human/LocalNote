@@ -20,5 +20,18 @@ interface MemoDao {
 
     // 全カラム取得、対象 memo table 指定したユーザーのメモを取得 更新日時を並び替える 降順(昇順：ASC)
     @Query("SELECT * FROM memos WHERE userId = :userId ORDER BY updatedAt DESC")
-    suspend fun findByUserId(userId: String): List<Memo> // 戻り値はList
+    suspend fun findByUserId(userId: String): List<Memo> // 戻り値はList(配列)
+
+    @Query("""SELECT * FROM memos
+        WHERE userId = :userId ORDER BY id DESC""")
+    fun observeByUser(userId: String):
+            kotlinx.coroutines.flow.Flow<List<Memo>>
+
+    // ↑Listを使ったやり方と、Flowを使ったやり方
+    // 使い分けをする
+
+    // メモIDと持ち主の両方を条件に
+    @Query("""SELECT * FROM memos
+        WHERE id = :id AND userId = :userId LIMIT 1""")
+    suspend fun findById(id: Long, userId: String): Memo?
 }
