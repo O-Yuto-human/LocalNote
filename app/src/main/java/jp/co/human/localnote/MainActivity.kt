@@ -1,8 +1,6 @@
 package jp.co.human.localnote
 
 import android.os.Bundle
-import android.provider.ContactsContract
-import android.util.Log
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -14,15 +12,15 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import jp.co.human.localnote.ui.theme.LocalNoteTheme
-import jp.co.human.localnote.ui.theme.RegisterScreen
-import androidx.compose.ui.platform.LocalContext
 import jp.co.human.localnote.ui.theme.MemoDetailScreen
 import jp.co.human.localnote.ui.theme.ProfileScreen
+import jp.co.human.localnote.ui.theme.RegisterScreen
 import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
@@ -77,10 +75,10 @@ fun MainActivityPreview() {
 }
 
 fun loginError(id: String, password: String): String{
-    if(id.isBlank() || password.isBlank()){
+    if (id.isBlank() || password.isBlank()){
         return "IDとパスワードを入力してください"
     }
-    if(id != "student" || password != "practice123"){
+    if (id != "student" || password != "practice123"){
         return "IDまたはパスワードが違います"
     }
     return ""

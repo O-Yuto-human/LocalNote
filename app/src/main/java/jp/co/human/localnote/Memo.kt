@@ -1,6 +1,7 @@
 package jp.co.human.localnote
 
 import androidx.room3.*
+import java.util.Date
 
 @Entity(tableName = "memos")
 data class Memo(
@@ -11,11 +12,8 @@ data class Memo(
 
     // Kotlin → Room → SQLite(DB)
 
-    // メモの初期値 = 0
-    @ColumnInfo(defaultValue = "0")
     // Kotlin側の初期値
-    val createdAt: Long = System.currentTimeMillis(),
+    val createdAt: Date = Date(),
 
-    @ColumnInfo(defaultValue = "0")
-    val updatedAt: Long = System.currentTimeMillis()
+    val updatedAt: Date = Date()
 )

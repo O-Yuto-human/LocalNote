@@ -34,4 +34,18 @@ interface MemoDao {
     @Query("""SELECT * FROM memos
         WHERE id = :id AND userId = :userId LIMIT 1""")
     suspend fun findById(id: Long, userId: String): Memo?
+
+    @Query("""UPDATE memos SET title = :title, body = :body
+         Where id = :id AND userId = :userId""")
+    suspend fun update(id: Long, userId: String,
+                       title: String,body: String): Int
+
+    @Query("DELETE FROM memos WHERE id = :id AND userId = :userId")
+    suspend fun delete(id: Long, userId: String): Int
+
+    @Query("""SELECT * FROM memos WHERE userId = :userId
+         AND instr(title, :keyword) > 0 ORDER BY id DESC""")
+    fun search(userId: String, keyword: String):
+            kotlinx.coroutines.flow.Flow<List<Memo>>
+
 }
