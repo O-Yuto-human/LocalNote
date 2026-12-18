@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.launch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import java.util.Date
 
 @Composable
 fun MemoCreateScreen(userId: String, onDone: () -> Unit) {
@@ -42,7 +43,7 @@ fun MemoCreateScreen(userId: String, onDone: () -> Unit) {
             saving.value = true
             scope.launch {
                 try {
-                    val now = System.currentTimeMillis()
+                    val now = Date()
                     dao.insert(
                         Memo(
                             userId = userId,

@@ -31,6 +31,7 @@ interface UserDao{
 
 @Database(entities = [User::class, Memo::class],
     version = 3, exportSchema = false)
+@ColumnTypeConverters(Converters::class)
 abstract class AppDatabase : RoomDatabase(){
     abstract fun userDao(): UserDao // abstract 中身を書かない
     abstract fun memoDao(): MemoDao
